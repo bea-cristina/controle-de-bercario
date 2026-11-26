@@ -1,60 +1,34 @@
-const express = require('express');
-const mysql = require('mysql2');
 
+const express = require('express');
 const app = express();
 
+const bebes = require('./routes/bebes');
+const responsaveis = require('./routes/responsaveis');
+const funcionarios = require('./routes/funcionarios');
+const salas = require('./routes/salas');
+const registros = require('./routes/registros');
+const usuarios = require('./routes/usuarios');
+
 app.set('view engine', 'ejs');
+
 app.use(express.urlencoded({ extended: true }));
 app.use(express.static('public'));
 
-const banco = mysql.createConnection({
-    host: 'localhost',
-    user: 'root',
-    password: 'senha',
-    database: 'bercario'
-});
+app.use('/bebes', bebes);
+app.use('/responsaveis', responsaveis);
+app.use('/funcionarios', funcionarios);
+app.use('/salas', salas);
+app.use('/registros', registros);
+app.use('/usuarios', usuarios);
 
-banco.connect((erro) => {
-    if (erro) {
-        console.log('Erro na conexão');
-    } else {
-        console.log('Banco conectado!');
-    }
+app.get('/', (req, res) => {
+    res.send('Sistema Controle de Berçário funcionando!');
 });
-
 app.get('/', (req, res) => {
     res.render('inicio');
 });
 
-
-app.get('/bebes', (req, res) => {
-    banco.query('SELECT * FROM bebes', (erro, resultado) => {
-        res.render('bebes', { bebes: resultado });
-    });
-});
-
-app.get('/cadastro', (req, res) => {
-    res.render('cadastro');
-});
-
-app.post('/cadastro', (req, res) => {
-    const { nome, nascimento, responsavel, sala } = req.body;
-
-    banco.query(
-        'INSERT INTO bebes (nome, nascimento, responsavel, sala) VALUES (?, ?, ?, ?)',
-        [nome, nascimento, responsavel, sala],
-        (erro) => {
-            if (erro) {
-                return res.send('Erro ao cadastrar bebê');
-            }
-
-            res.redirect('/bebes');
-        }
-    );
-});
-
 app.listen(3000, () => {
-    console.log('Sistema funcionando!');
+    console.log('Servidor rodando em http://localhost:3000');
 });
-
 

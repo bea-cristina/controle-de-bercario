@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Usuários</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<h1>Cadastro de Usuários</h1>
+
+<form action="/usuarios/cadastrar" method="POST">
+
+    <input type="text" name="nome"
+        placeholder="Nome" required>
+
+    <input type="email" name="email"
+        placeholder="Email" required>
+
+    <input type="password" name="senha"
+        placeholder="Senha" required>
+
+    <button type="submit">Cadastrar usuário</button>
+
+</form>
+
+<h2>Usuários cadastrados</h2>
+
+<% usuarios.forEach(usuario => { %>
+    <div>
+        <p>Nome: <%= usuario.nome %></p>
+        <p>Email: <%= usuario.email %></p>
+
+        <a href="/usuarios/excluir/<%= usuario.id_usuario %>">
+            Excluir
+        </a>
+    </div>
+    <hr>
+<% }) %>
+
+<a href="/">Voltar ao início</a>
+
+</body>
+</html>

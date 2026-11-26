@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Registros Diários</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<h1>Registros Diários</h1>
+
+<form action="/registros/cadastrar" method="POST">
+
+    <label>Bebê:</label>
+    <select name="id_bebe" required>
+        <% bebes.forEach(bebe => { %>
+            <option value="<%= bebe.id_bebe %>">
+                <%= bebe.nome %>
+            </option>
+        <% }) %>
+    </select>
+
+    <label>Funcionário:</label>
+    <select name="id_funcionario" required>
+        <% funcionarios.forEach(funcionario => { %>
+            <option value="<%= funcionario.id_funcionario %>">
+                <%= funcionario.nome %>
+            </option>
+        <% }) %>
+    </select>
+
+    <label>Sala:</label>
+    <select name="id_sala">
+        <option value="">Nenhuma</option>
+        <% salas.forEach(sala => { %>
+            <option value="<%= sala.id_sala %>">
+                <%= sala.nome_sala %>
+            </option>
+        <% }) %>
+    </select>
+
+    <label>Data:</label>
+    <input type="date" name="data" required>
+
+    <label>Alimentação:</label>
+    <input type="text" name="alimentacao">
+
+    <label>Sono:</label>
+    <input type="text" name="sono">
+
+    <label>Observações:</label>
+    <textarea name="observacoes"></textarea>
+
+    <button type="submit">Salvar registro</button>
+
+</form>
+
+<h2>Registros cadastrados</h2>
+
+<% registros.forEach(registro => { %>
+    <div>
+        <p>Bebê: <%= registro.nome_bebe %></p>
+        <p>Funcionário: <%= registro.nome_funcionario %></p>
+        <p>Sala: <%= registro.nome_sala || 'Não informada' %></p>
+        <p>Data: <%= registro.data.toISOString().split('T')[0] %></p>
+        <p>Alimentação: <%= registro.alimentacao %></p>
+        <p>Sono: <%= registro.sono %></p>
+        <p>Observações: <%= registro.observacoes %></p>
+
+        <a href="/registros/excluir/<%= registro.id_registro %>">
+            Excluir
+        </a>
+    </div>
+    <hr>
+<% }) %>
+
+<a href="/">Voltar ao início</a>
+
+</body>
+</html>

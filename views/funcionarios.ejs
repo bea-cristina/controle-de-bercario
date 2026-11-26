@@ -1,0 +1,41 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Funcionários</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<h1>Cadastro de Funcionários</h1>
+
+<form action="/funcionarios/cadastrar" method="POST">
+    <input type="text" name="nome" placeholder="Nome do funcionário" required>
+
+    <input type="text" name="cargo" placeholder="Cargo">
+
+    <input type="text" name="telefone" placeholder="Telefone">
+
+    <button type="submit">Cadastrar</button>
+</form>
+
+<h2>Funcionários cadastrados</h2>
+
+<% funcionarios.forEach(funcionario => { %>
+    <div>
+        <p>Nome: <%= funcionario.nome %></p>
+        <p>Cargo: <%= funcionario.cargo %></p>
+        <p>Telefone: <%= funcionario.telefone %></p>
+
+        <a href="/funcionarios/excluir/<%= funcionario.id_funcionario %>">
+            Excluir
+        </a>
+    </div>
+    <hr>
+<% }) %>
+
+<a href="/">Voltar ao início</a>
+
+</body>
+</html>

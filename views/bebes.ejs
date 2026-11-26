@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Cadastro de Bebês</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Cadastro de Bebês</h1>
+
+    <form action="/bebes/cadastrar" method="POST">
+
+        <label>Nome do bebê:</label>
+        <input type="text" name="nome" required>
+
+        <label>Data de nascimento:</label>
+        <input type="date" name="data_nascimento">
+
+        <label>Sexo:</label>
+        <select name="sexo">
+            <option value="Feminino">Feminino</option>
+            <option value="Masculino">Masculino</option>
+        </select>
+
+        <button type="submit">Cadastrar bebê</button>
+
+    </form>
+  
+<h2>Bebês cadastrados</h2>
+
+<% bebes.forEach(function(bebe) { %>
+
+    <div class="bebes-lista">
+
+        <p><strong>Nome:</strong> <%= bebe.nome %></p>
+
+        <p><strong>Nascimento:</strong>
+        <%= bebe.data_nascimento ? new Date(bebe.data_nascimento).toLocaleDateString('pt-BR') : '' %>
+        </p>
+
+        <p><strong>Sexo:</strong> <%= bebe.sexo %></p>
+
+        <a href="/bebes/editar/<%= bebe.id_bebe %>">Editar</a>
+
+        <form action="/bebes/excluir/<%= bebe.id_bebe %>" method="POST"
+        onsubmit="return confirm('Deseja excluir este bebê?')">
+
+            <button type="submit">Excluir</button>
+
+        </form>
+
+    </div>
+
+<% }) %>
+
+
+</body>
+</html>

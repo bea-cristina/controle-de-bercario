@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Responsáveis</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Cadastro de Responsáveis</h1>
+
+    <form action="/responsaveis/cadastrar" method="POST">
+
+        <label>Nome completo:</label>
+        <input type="text" name="nome" required>
+
+        <label>Telefone:</label>
+        <input type="text" name="telefone">
+
+        <label>E-mail:</label>
+        <input type="email" name="email">
+
+        <label>Endereço:</label>
+        <input type="text" name="endereco">
+
+        <button type="submit">Cadastrar responsável</button>
+
+    </form>
+
+    <h2>Responsáveis cadastrados</h2>
+
+    <% responsaveis.forEach(function(responsavel) { %>
+
+        <div class="bebes-lista">
+
+            <p><strong>Nome:</strong> <%= responsavel.nome %></p>
+
+            <p><strong>Telefone:</strong> <%= responsavel.telefone || '' %></p>
+
+            <p><strong>E-mail:</strong> <%= responsavel.email || '' %></p>
+
+            <p><strong>Endereço:</strong> <%= responsavel.endereco || '' %></p>
+
+            <form action="/responsaveis/excluir/<%= responsavel.id_responsavel %>"
+            method="POST"
+            onsubmit="return confirm('Deseja excluir este responsável?')">
+
+                <button type="submit">Excluir</button>
+
+            </form>
+
+        </div>
+
+    <% }) %>
+
+    <a href="/">Voltar ao início</a>
+
+</div>
+
+</body>
+</html>

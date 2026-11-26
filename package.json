@@ -1,16 +1,32 @@
 {
-  "name": "gb",
+  "name": "controle-de-bercario",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "-- 𝙽𝚘𝚍𝚎.𝚓𝚜 + 𝙴𝚡𝚙𝚛𝚎𝚜𝚜 + 𝙴𝙹𝚂 --",
+  "main": "app.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bea-cristina/controle-de-bercario.git"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/bea-cristina/controle-de-bercario/issues"
+  },
+  "homepage": "https://github.com/bea-cristina/controle-de-bercario#readme",
   "dependencies": {
-    "express": "^5.3.0"
+    "bcrypt": "^6.0.0",
+    "dotenv": "^18.0.10",
+    "ejs": "^7.0.2",
+    "express": "^5.3.0",
+    "express-session": "^1.19.0",
+    "mysql2": "^3.24.6"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
   }
 }

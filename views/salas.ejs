@@ -1,0 +1,40 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Salas</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<h1>Cadastro de Salas</h1>
+
+<form action="/salas/cadastrar" method="POST">
+    <input type="text" name="nome_sala"
+        placeholder="Nome da sala" required>
+
+    <input type="text" name="descricao"
+        placeholder="Descrição da sala">
+
+    <button type="submit">Cadastrar sala</button>
+</form>
+
+<h2>Salas cadastradas</h2>
+
+<% salas.forEach(sala => { %>
+    <div>
+        <p>Nome: <%= sala.nome_sala %></p>
+        <p>Descrição: <%= sala.descricao %></p>
+
+        <a href="/salas/excluir/<%= sala.id_sala %>">
+            Excluir
+        </a>
+    </div>
+    <hr>
+<% }) %>
+
+<a href="/">Voltar ao início</a>
+
+</body>
+</html>

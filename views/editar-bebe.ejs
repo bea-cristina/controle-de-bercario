@@ -1,0 +1,39 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Bebê</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Editar Cadastro</h1>
+
+    <form action="/bebes/editar/<%= bebe.id_bebe %>" method="POST">
+
+        <label>Nome do bebê:</label>
+        <input type="text" name="nome" value="<%= bebe.nome %>" required>
+
+        <label>Data de nascimento:</label>
+        <input type="date" name="data_nascimento"
+        value="<%= bebe.data_nascimento ? new Date(bebe.data_nascimento).toISOString().slice(0,10) : '' %>">
+
+        <label>Sexo:</label>
+        <select name="sexo">
+            <option value="Feminino" <%= bebe.sexo === 'Feminino' ? 'selected' : '' %>>Feminino</option>
+            <option value="Masculino" <%= bebe.sexo === 'Masculino' ? 'selected' : '' %>>Masculino</option>
+        </select>
+
+        <button type="submit">Salvar alterações</button>
+
+    </form>
+
+    <a href="/bebes">Voltar</a>
+
+</div>
+
+</body>
+</html>

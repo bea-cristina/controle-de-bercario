@@ -1,0 +1,168 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #fff5f9;
+    color: #633b50;
+}
+
+/* Cabeçalho */
+header {
+    background: #e889b0;
+    color: white;
+    padding: 30px 20px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+/* Menu */
+nav {
+    background: white;
+    padding: 18px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    box-shadow: 0 3px 10px #f0d5e1;
+}
+
+nav a {
+    text-decoration: none;
+    color: #b94e7e;
+    padding: 12px 18px;
+    border-radius: 10px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    background: #e889b0;
+    color: white;
+}
+
+/* Conteúdo */
+main {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+/* Títulos */
+h2 {
+    color: #c25385;
+    margin-bottom: 20px;
+}
+
+/* Formulários */
+form {
+    background: white;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px #f0d5e1;
+    margin-bottom: 30px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 14px;
+    margin: 10px 0;
+    border: 1px solid #edc1d4;
+    border-radius: 9px;
+    font-size: 15px;
+    outline: none;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: #d65d91;
+}
+
+textarea {
+    resize: vertical;
+}
+
+/* Botões */
+button {
+    background: #d65d91;
+    color: white;
+    border: none;
+    padding: 13px 25px;
+    border-radius: 9px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #b94478;
+}
+
+/* Cartões */
+.card {
+    background: white;
+    padding: 22px;
+    border-radius: 15px;
+    margin-bottom: 18px;
+    box-shadow: 0 3px 12px #f0d5e1;
+}
+
+.card p {
+    margin-bottom: 10px;
+}
+
+/* Página inicial */
+.menu-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.item-card {
+    background: white;
+    padding: 35px 15px;
+    text-align: center;
+    border-radius: 16px;
+    text-decoration: none;
+    color: #b94478;
+    font-size: 19px;
+    font-weight: bold;
+    box-shadow: 0 4px 12px #f0d5e1;
+    transition: 0.3s;
+}
+
+.item-card:hover {
+    background: #fce1ed;
+    transform: translateY(-5px);
+}
+
+/* Rodapé */
+footer {
+    background: #e889b0;
+    color: white;
+    padding: 22px;
+    text-align: center;
+    margin-top: 50px;
+}
+
+/* Celular */
+@media (max-width: 650px) {
+    .menu-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    nav {
+        gap: 5px;
+    }
+
+    nav a {
+        padding: 10px;
+    }
+}
